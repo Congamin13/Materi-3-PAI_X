@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Interaktif PAI & Budi Pekerti Kelas X - Penyakit Hati</title>
+
+  <!-- Google Fonts & Font Awesome CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       1. VARS & BASE THEME (NAVY GLASSMORPHISM)
+       ========================================================================== */
+    :root {
+      --bg-primary: #0b1329;
+      --bg-secondary: #111d38;
+      --card-bg: rgba(17, 29, 56, 0.75);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --sidebar-width: 270px;
+      --header-height: 70px;
+      --transition-speed: 0.3s;
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f0f4f9;
+      --bg-secondary: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-glow: rgba(2, 132, 199, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+    }
+
+    /* Glassmorphism utility */
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==========================================================================
+       2. LOGIN OVERLAY
+       ========================================================================== */
+    #login-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(11, 19, 41, 0.95);
+      backdrop-filter: blur(15px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 30px;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .login-box i.app-icon {
+      font-size: 3.5rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 10px var(--accent-glow));
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ==========================================================================
+       3. APP LAYOUT (SIDEBAR, HEADER, CONTENT, FOOTER)
+       ========================================================================== */
+    #app-container {
+      display: flex;
+      min-height: 100vh;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #app-container.visible {
+      opacity: 1;
+    }
+
+    /* Sidebar */
+    aside {
+      width: var(--sidebar-width);
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 1000;
+      transition: transform var(--transition-speed) ease;
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .sidebar-header i {
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 15px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 6px;
+    }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+      color: var(--text-main);
+      background: var(--accent-glow);
+      border-left: 4px solid var(--accent);
+    }
+
+    .sidebar-menu a i {
+      font-size: 1.1rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0; right: 0;
+      left: var(--sidebar-width);
+      height: var(--header-height);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 900;
+      transition: left var(--transition-speed) ease;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    #sidebar-toggle {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .breadcrumbs {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumbs span {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .user-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .theme-toggle:hover { color: var(--accent); }
+
+    /* Main Area */
+    main {
+      margin-left: var(--sidebar-width);
+      margin-top: var(--header-height);
+      padding: 30px;
+      flex: 1;
+      min-height: calc(100vh - var(--header-height));
+      display: flex;
+      flex-direction: column;
+      transition: margin-left var(--transition-speed) ease;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      padding-top: 30px;
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. COMPONENTS (CARDS, PROGRESS BAR, MODAL, TOAST)
+       ========================================================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .stat-icon {
+      width: 50px; height: 50px;
+      border-radius: 12px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    /* Content Cards */
+    .content-card {
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .content-card h2, .content-card h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      text-align: right;
+      direction: rtl;
+      line-height: 2.2;
+      margin: 15px 0;
+      color: var(--accent);
+      background: rgba(255,255,255,0.03);
+      padding: 15px;
+      border-radius: 10px;
+      border-right: 4px solid var(--accent);
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideInRight 0.3s forwards;
+    }
+
+    /* Scroll To Top */
+    #scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 45px; height: 45px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 800;
+      box-shadow: 0 4px 10px var(--accent-glow);
+    }
+
+    /* ==========================================================================
+       5. GAME & QUIZ STYLES
+       ========================================================================== */
+    /* Drag & Drop Game */
+    .game-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .drag-items, .drop-zones {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .draggable {
+      padding: 15px;
+      background: var(--accent-glow);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      cursor: grab;
+      font-weight: 600;
+      text-align: center;
+      user-select: none;
+    }
+
+    .draggable:active { cursor: grabbing; }
+
+    .drop-zone {
+      min-height: 80px;
+      padding: 15px;
+      border: 2px dashed var(--card-border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .drop-zone.hovered {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .drop-zone.correct {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.15);
+    }
+
+    .drop-zone.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    /* Quiz Option Cards */
+    .quiz-card {
+      margin-top: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .option-btn {
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Modal / Popup */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-content {
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 99999;
+    }
+
+    /* ==========================================================================
+       6. ANIMATIONS & RESPONSIVE DESIGN
+       ========================================================================== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @media (max-width: 992px) {
+      aside {
+        transform: translateX(-100%);
+      }
+      aside.open {
+        transform: translateX(0);
+      }
+      header {
+        left: 0;
+      }
+      main {
+        margin-left: 0;
+      }
+      #sidebar-toggle {
+        display: block;
+      }
+      .game-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Modal Popup -->
+  <div class="modal-overlay" id="custom-modal">
+    <div class="modal-content glass">
+      <h3 id="modal-title" style="color:var(--accent); margin-bottom:10px;">Judul</h3>
+      <p id="modal-body" style="color:var(--text-muted); margin-bottom:20px;">Pesan...</p>
+      <button class="btn" onclick="closeModal()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       1. LOGIN SCREEN
+       ========================================================================== -->
+  <div id="login-overlay">
+    <div class="login-box glass">
+      <i class="fa-solid fa-heart-pulse app-icon"></i>
+      <h2 style="margin-bottom: 5px;">PAI & Budi Pekerti</h2>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:25px;">Kelas X Semester Ganjil - Penyakit Hati</p>
+      
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label><i class="fa-solid fa-user"></i> Nama Lengkap Siswa</label>
+          <input type="text" id="login-nama" placeholder="Contoh: Ahmad Fauzi" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fa-solid fa-school"></i> Sekolah Asal</label>
+          <input type="text" id="login-sekolah" placeholder="Contoh: SMA Negeri 1 Gending" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fa-solid fa-key"></i> PIN Akses (Default: 123456)</label>
+          <input type="password" id="login-pin" placeholder="Masukkan PIN" required>
+        </div>
+        <button type="submit" class="btn" style="margin-top: 10px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk Pembelajaran
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. MAIN APP STRUCTURE
+       ========================================================================== -->
+  <div id="app-container">
+    
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <i class="fa-solid fa-book-quran"></i>
+        <div>
+          <h4 style="font-size:0.95rem; line-height:1.2;">PAI & Budi Pekerti</h4>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Kelas X - Penyakit Hati</span>
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="nav-link active" onclick="switchSection('beranda', this)"><i class="fa-solid fa-house"></i> Beranda</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('petunjuk', this)"><i class="fa-solid fa-circle-info"></i> Petunjuk</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('materi', this)"><i class="fa-solid fa-book-open"></i> Materi Interaktif</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('game', this)"><i class="fa-solid fa-gamepad"></i> Game Edukasi</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('latihan', this)"><i class="fa-solid fa-pen-to-square"></i> Latihan Soal</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('evaluasi', this)"><i class="fa-solid fa-clipboard-check"></i> Evaluasi</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('ringkasan', this)"><i class="fa-solid fa-file-contract"></i> Ringkasan</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('referensi', this)"><i class="fa-solid fa-bookmark"></i> Referensi</a></li>
+        <li><a href="#" class="nav-link" onclick="switchSection('profil', this)"><i class="fa-solid fa-user-tie"></i> Profil Penyusun</a></li>
+      </ul>
+    </aside>
+
+    <!-- Header -->
+    <header>
+      <div class="header-left">
+        <button id="sidebar-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumbs">Media Pembelajaran / <span id="current-page-title">Beranda</span></div>
+      </div>
+      <div class="header-right">
+        <div class="theme-toggle" onclick="toggleTheme()" title="Ganti Tema">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </div>
+        <div class="user-profile">
+          <div class="user-avatar" id="avatar-initial">A</div>
+          <div>
+            <div id="user-display-nama" style="font-weight:600;">Siswa</div>
+            <div id="user-display-sekolah" style="font-size:0.75rem; color:var(--text-muted);">Sekolah</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      
+      <!-- SECTION: BERANDA -->
+      <section id="sec-beranda" class="page-section active">
+        <div class="content-card glass" style="background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(15,23,42,0.4));">
+          <h2><i class="fa-solid fa-hand-holding-heart"></i> Selamat Datang di Media Pembelajaran PAI</h2>
+          <p style="color:var(--text-muted); line-height:1.7;">
+            Media pembelajaran interaktif ini membahas topik materi <b>Penyakit Hati</b> (Israf/Berfoya-foya, Riya', Sum'ah, Takabur, dan Hasad) untuk SMA Kelas X Semester Ganjil. Silakan selesaikan materi, game, dan evaluasi untuk mengukur sejauh mana pemahamanmu!
+          </p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stat-card glass">
+            <div class="stat-icon"><i class="fa-solid fa-bars-progress"></i></div>
+            <div style="flex:1;">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Progress Belajar</span>
+              <h3 id="progress-text">0%</h3>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="main-progress-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-card glass">
+            <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+            <div>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Skor Evaluasi Terakhir</span>
+              <h3 id="last-score-text">- / 100</h3>
+            </div>
+          </div>
+
+          <div class="stat-card glass">
+            <div class="stat-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <div>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Status Game Edukasi</span>
+              <h3 id="game-status-text">Belum Dimainkan</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card glass">
+          <h3><i class="fa-solid fa-bullseye"></i> Capaian & Tujuan Pembelajaran</h3>
+          <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted);">
+            <li>Mengidentifikasi macam-macam penyakit hati (berfoya-foya, riya’, sum’ah, takabur, hasad).</li>
+            <li>Menerapkan manfaat dan nilai positif dari menghindari penyakit hati dalam kehidupan sehari-hari.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION: PETUNJUK -->
+      <section id="sec-petunjuk" class="page-section">
+        <div class="content-card glass">
+          <h2><i class="fa-solid fa-circle-info"></i> Petunjuk Penggunaan</h2>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px; margin-top:20px;">
+            <div class="glass" style="padding:20px;">
+              <h4 style="color:var(--accent); margin-bottom:10px;"><i class="fa-solid fa-1"></i> Pelajari Materi</h4>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Buka menu Materi Interaktif dan baca serta pahami kelima jenis penyakit hati beserta dalil dan penjelasannya.</p>
+            </div>
+            <div class="glass" style="padding:20px;">
+              <h4 style="color:var(--accent); margin-bottom:10px;"><i class="fa-solid fa-2"></i> Mainkan Game</h4>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Uji ketangkasanmu mencocokkan istilah penyakit hati dengan kasus/pernyataan pada menu Game Edukasi Drag and Drop.</p>
+            </div>
+            <div class="glass" style="padding:20px;">
+              <h4 style="color:var(--accent); margin-bottom:10px;"><i class="fa-solid fa-3"></i> Latihan & Evaluasi</h4>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Selesaikan 10 soal Latihan Mandiri lalu ikuti Evaluasi Ujian dengan batas waktu untuk mendapatkan nilai resmi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: MATERI INTERAKTIF -->
+      <section id="sec-materi" class="page-section">
+        <div class="content-card glass">
+          <h2><i class="fa-solid fa-book-open"></i> Materi: Mencegah Penyakit Hati</h2>
+          <p style="color:var(--text-muted); margin-bottom:20px;">Klik pada tab di bawah untuk mempelajari masing-masing penyakit hati:</p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+            <button class="btn btn-materi-tab active" onclick="switchMateriTab(0, this)">1. Berfoya-foya (Israf)</button>
+            <button class="btn btn-secondary btn-materi-tab" onclick="switchMateriTab(1, this)">2. Riya'</button>
+            <button class="btn btn-secondary btn-materi-tab" onclick="switchMateriTab(2, this)">3. Sum'ah</button>
+            <button class="btn btn-secondary btn-materi-tab" onclick="switchMateriTab(3, this)">4. Takabur</button>
+            <button class="btn btn-secondary btn-materi-tab" onclick="switchMateriTab(4, this)">5. Hasad</button>
+          </div>
+
+          <!-- Tab Content Items -->
+          <div id="materi-tab-0" class="materi-tab-content">
+            <h3>1. Berfoya-foya (Israf / Tabdzir)</h3>
+            <p style="line-height:1.7; color:var(--text-muted);">
+              <b>Israf</b> atau berfoya-foya adalah sikap menghambur-hamburkan harta untuk hal-hal yang tidak berguna atau berlebihan melebihi batas kebutuhan syariat. Islam mengajarkan sifat kesederhanaan (khauf/prudence) dalam mengelola rezeki.
+            </p>
+            <div class="arabic-text">
+              وَلَا تُسْرِفُوا ۚ إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); font-style:italic;">
+              "Dan janganlah kamu berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang-orang yang berlebih-lebihan." (QS. Al-A'raf: 31)
+            </p>
+            <h4 style="margin-top:20px; color:var(--accent);">Manfaat Menghindari Berfoya-foya:</h4>
+            <ul style="padding-left:20px; color:var(--text-muted); line-height:1.8;">
+              <li>Terhindar dari kesulitan finansial dan hutang.</li>
+              <li>Melatih kepedulian sosial melalui zakat, infak, dan sedekah.</li>
+              <li>Mendapatkan keberkahan harta dalam kehidupan sehari-hari.</li>
+            </ul>
+          </div>
+
+          <div id="materi-tab-1" class="materi-tab-content" style="display:none;">
+            <h3>2. Riya'</h3>
+            <p style="line-height:1.7; color:var(--text-muted);">
+              <b>Riya'</b> berasal dari kata <i>Ar-Riya'u</i> (melihat), yaitu melakukan suatu amal ibadah atau kebaikan dengan niat dan tujuan untuk dilihat dan dipuji oleh manusia, bukan murni karena Allah SWT. Riya' termasuk syirik kecil (Syirik Asghar) yang menghapuskan pahala ibadah.
+            </p>
+            <div class="arabic-text">
+              فَوَيْلٌ لِّلْمُصَلِّينَ ۙ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ ۙ الَّذِينَ هُمْ يُرَاءُونَ
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); font-style:italic;">
+              "Maka celakalah bagi orang-orang yang shalat, (yaitu) orang-orang yang lalai dari shalatnya, yang berbuat riya'." (QS. Al-Ma'un: 4-6)
+            </p>
+            <h4 style="margin-top:20px; color:var(--accent);">Manfaat Menghindari Riya':</h4>
+            <ul style="padding-left:20px; color:var(--text-muted); line-height:1.8;">
+              <li>Ibadah diterima dan berpahala utuh di sisi Allah SWT.</li>
+              <li>Hati menjadi tenang tanpa ketergantungan pada pujian manusia.</li>
+            </ul>
+          </div>
+
+          <div id="materi-tab-2" class="materi-tab-content" style="display:none;">
+            <h3>3. Sum'ah</h3>
+            <p style="line-height:1.7; color:var(--text-muted);">
+              <b>Sum'ah</b> berasal dari kata <i>Samma'a</i> (mendengarkan), yaitu menceritakan atau memperdengarkan amal kebaikan yang telah dilakukan kepada orang lain agar namanya terkenal dan mendapat pujian.
+            </p>
+            <div class="arabic-text">
+              مَنْ سَمَّعَ سَمَّعَ اللَّهُ بِهِ ، وَمَنْ يُرَائِي يُرَائِي اللَّهُ بِهِ
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); font-style:italic;">
+              "Barangsiapa yang memperdengarkan amalnya (sum'ah), maka Allah akan memperdengarkan aibnya..." (HR. Bukhari & Muslim)
+            </p>
+          </div>
+
+          <div id="materi-tab-3" class="materi-tab-content" style="display:none;">
+            <h3>4. Takabur (Sombong)</h3>
+            <p style="line-height:1.7; color:var(--text-muted);">
+              <b>Takabur</b> adalah rasa bangga terhadap diri sendiri dengan memandang dirinya lebih mulia/unggul dan meremehkan atau menolak kebenaran dari orang lain.
+            </p>
+            <div class="arabic-text">
+              الْكِبْرُ بَطَرُ الْحَقِّ وَغَمْطُ النَّاسِ
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); font-style:italic;">
+              "Sombong adalah menolak kebenaran dan meremehkan manusia." (HR. Muslim)
+            </p>
+          </div>
+
+          <div id="materi-tab-4" class="materi-tab-content" style="display:none;">
+            <h3>5. Hasad (Dengki)</h3>
+            <p style="line-height:1.7; color:var(--text-muted);">
+              <b>Hasad</b> adalah perasaan tidak senang melihat orang lain mendapatkan nikmat dan mengharapkan agar nikmat tersebut hilang atau berpindah kepadanya.
+            </p>
+            <div class="arabic-text">
+              إِيَّاكُمْ وَالْحَسَدَ فَإِنَّ الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); font-style:italic;">
+              "Jauhilah olehmu sifat hasad, karena sesungguhnya hasad itu memakan kebaikan sebagaimana api memakan kayu bakar." (HR. Abu Dawud)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: GAME EDUKASI -->
+      <section id="sec-game" class="page-section">
+        <div class="content-card glass">
+          <h2><i class="fa-solid fa-gamepad"></i> Game Edukasi: Match & Drop Penyakit Hati</h2>
+          <p style="color:var(--text-muted);">Tarik (Drag) kotak istilah penyakit hati di sebelah kiri dan letakkan (Drop) pada kotak definisi / studi kasus yang tepat!</p>
+
+          <div class="game-container">
+            <div class="drag-items" id="drag-source-container">
+              <div class="draggable" draggable="true" data-type="berfoya" id="item-berfoya" ondragstart="handleDragStart(event)">Berfoya-foya</div>
+              <div class="draggable" draggable="true" data-type="riya" id="item-riya" ondragstart="handleDragStart(event)">Riya'</div>
+              <div class="draggable" draggable="true" data-type="sumah" id="item-sumah" ondragstart="handleDragStart(event)">Sum'ah</div>
+              <div class="draggable" draggable="true" data-type="takabur" id="item-takabur" ondragstart="handleDragStart(event)">Takabur</div>
+              <div class="draggable" draggable="true" data-type="hasad" id="item-hasad" ondragstart="handleDragStart(event)">Hasad</div>
+            </div>
+
+            <div class="drop-zones">
+              <div class="drop-zone" data-target="riya" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Tujuannya ingin <b>dilihat orang</b> saat beribadah agar dipuji.</span>
+              </div>
+              <div class="drop-zone" data-target="sumah" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Suka <b>menceritakan kebaikan</b> agar didengar kolega/teman.</span>
+              </div>
+              <div class="drop-zone" data-target="hasad" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Benci melihat orang lain sukses dan berharap nikmatnya hilang.</span>
+              </div>
+              <div class="drop-zone" data-target="berfoya" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Membeli barang secara berlebihan melampaui batas kebutuhan.</span>
+              </div>
+              <div class="drop-zone" data-target="takabur" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Merasa diri paling pintar & menolak saran atau nasihat kebaikan.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; text-align:right;">
+            <button class="btn" onclick="resetGame()"><i class="fa-solid fa-rotate-right"></i> Reset Game</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: LATIHAN SOAL -->
+      <section id="sec-latihan" class="page-section">
+        <div class="content-card glass">
+          <h2><i class="fa-solid fa-pen-to-square"></i> Latihan Soal Mandiri (10 Soal)</h2>
+          <p style="color:var(--text-muted);">Uji pemahaman awalmu secara instan. Pembahasan langsung muncul setelah menjawab!</p>
+
+          <div id="latihan-quiz-body" class="quiz-card">
+            <!-- Dynamic content injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: EVALUASI -->
+      <section id="sec-evaluasi" class="page-section">
+        <div class="content-card glass">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2><i class="fa-solid fa-clipboard-check"></i> Ujian Evaluasi Pembelajaran</h2>
+            <div class="timer-badge" id="eval-timer-box" style="display:none;"><i class="fa-solid fa-clock"></i> Sisa Waktu: <span id="eval-timer">10:00</span></div>
+          </div>
+
+          <div id="evaluasi-start-box" style="text-align:center; padding:40px 10px;">
+            <i class="fa-solid fa-file-signature" style="font-size:4rem; color:var(--accent); margin-bottom:15px;"></i>
+            <h3>Siap Mengikuti Ujian Evaluasi?</h3>
+            <p style="color:var(--text-muted); max-width:500px; margin:10px auto 25px auto;">
+              Evaluasi terdiri dari 10 soal pilihan ganda dengan durasi maksimal 10 menit. Nilai akhir akan tercatat pada rekap hasil.
+            </p>
+            <button class="btn" style="max-width:250px; margin:0 auto;" onclick="startEvaluasi()"><i class="fa-solid fa-play"></i> Mulai Ujian Evaluasi</button>
+          </div>
+
+          <div id="evaluasi-quiz-body" class="quiz-card" style="display:none;">
+            <!-- Dynamic content injected by JS -->
+          </div>
+
+          <div id="evaluasi-result-box" style="display:none; text-align:center; padding:30px 10px;">
+            <i class="fa-solid fa-award" style="font-size:4rem; color:var(--warning); margin-bottom:15px;"></i>
+            <h2>Hasil Ujian Evaluasi</h2>
+            <h1 id="eval-final-score" style="font-size:3.5rem; color:var(--accent); margin:15px 0;">0</h1>
+            <p id="eval-final-feedback" style="color:var(--text-muted); margin-bottom:25px;">Keterangan...</p>
+            <button class="btn" style="max-width:250px; margin:0 auto;" onclick="resetEvaluasi()"><i class="fa-solid fa-rotate-right"></i> Ulangi Evaluasi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: RINGKASAN -->
+      <section id="sec-ringkasan" class="page-section">
+        <div class="content-card glass">
+          <h2><i class="fa-solid fa-file-contract"></i> Ringkasan Materi</h2>
+          <div style="line-height:1.8; color:var(--text-muted);">
+            <p>Penyakit hati merupakan kondisi spiritual yang dapat merusak pahala amal ibadah dan merugikan kehidupan sosial bermasyarakat. Berikut 5 jenis utama:</p>
+            <ol style="padding-left:20px; margin-top:10px;">
+              <li><b>Berfoya-foya (Israf):</b> Perilaku melampaui batas dalam membelanjakan harta tanpa pertimbangan syariat.</li>
+              <li><b>Riya':</b> Menunjukkan amal kebaikan agar dilihat dan dipuji manusia (Syirik Kecil).</li>
+              <li><b>Sum'ah:</b> Menceritakan kebaikan agar didengar orang lain demi popularitas.</li>
+              <li><b>Takabur:</b> Rasa sombong yang mendorong diri meremehkan orang lain dan menolak kebenaran.</li>
+              <li><b>Hasad:</b> Rasa iri dan tidak senang atas nikmat orang lain serta berharap nikmat itu musnah.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: REFERENSI -->
+      <section id="sec-referensi" class="page-section">
+        <div class="content-card glass">
+          <h2><i class="fa-solid fa-bookmark"></i> Referensi & Sumber Rujukan</h2>
+          <ul style="padding-left:20px; line-height:2; color:var(--text-muted);">
+            <li>Buku Teks Utama: <i>Pendidikan Agama Islam dan Budi Pekerti SMA/SMK Kelas X</i>, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI.</li>
+            <li>Al-Qur'an al-Karim dan Terjemahannya (Kemenag RI).</li>
+            <li>Kitab <i>Ihya 'Ulumuddin</i> karya Imam Al-Ghazali (Pembahasan Mujahadatun Nafs & Tazkiyatun Nufs).</li>
+            <li>Shahih Al-Bukhari & Shahih Muslim (Hadits-hadits tentang Akhlak dan Penyakit Hati).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION: PROFIL PENYUSUN -->
+      <section id="sec-profil" class="page-section">
+        <div class="content-card glass" style="text-align:center;">
+          <div style="width:100px; height:100px; border-radius:50%; background:var(--accent-glow); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:3rem; margin:0 auto 15px auto; border:2px solid var(--accent);">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <h2>Khoirul Amin</h2>
+          <p style="color:var(--accent); font-weight:600; margin-bottom:5px;">Guru Pendidikan Agama Islam & Budi Pekerti</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;"><i class="fa-solid fa-building-columns"></i> SMA Negeri 1 Gending</p>
+          <hr style="border:none; border-top:1px solid var(--card-border); margin:20px 0;">
+          <p style="color:var(--text-muted); font-size:0.85rem; max-width:600px; margin:0 auto; line-height:1.6;">
+            Dikembangkan sebagai Media Pembelajaran Interaktif PAI & Budi Pekerti berbasis Web Standalone untuk mendukung digitalisasi pembelajaran dan meningkatkan pemahaman peserta didik secara efektif.
+          </p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p>&copy; 2026 Media Pembelajaran Interaktif PAI Kelas X - SMA Negeri 1 Gending. Disusun oleh Khoirul Amin.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Scroll To Top Button -->
+  <button id="scroll-top" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- ==========================================================================
+       JAVASCRIPT LOGIC
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. GLOBAL CONSTANTS & STATE
+       ========================================================================== */
+    const SECRET_PIN = "123456"; // PIN Standar
+
+    let currentUser = {
+      nama: "",
+      sekolah: ""
+    };
+
+    let userProgress = {
+      materiRead: [false, false, false, false, false],
+      gameCompleted: false,
+      latihanCompleted: false,
+      evaluasiCompleted: false,
+      lastScore: 0
+    };
+
+    // Synthesized Web Audio API Sound Generator
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+
+      if (type === 'click') {
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(200, now + 0.05);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'correct') {
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'wrong') {
+        osc.frequency.setValueAtTime(200, now);
+        osc.frequency.setValueAtTime(150, now + 0.1);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+    }
+
+    /* ==========================================================================
+       2. INITIALIZATION & LOCAL STORAGE
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalStorage();
+      setupScrollToTop();
+      initLatihan();
+      checkAuthStatus();
+    });
+
+    function checkAuthStatus() {
+      const savedUser = localStorage.getItem('pai_user');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('app-container').classList.add('visible');
+        updateUserDisplay();
+        updateProgressUI();
+      }
+    }
+
+    function loadLocalStorage() {
+      const savedProgress = localStorage.getItem('pai_progress');
+      if (savedProgress) {
+        userProgress = JSON.parse(savedProgress);
+      }
+      const savedTheme = localStorage.getItem('pai_theme');
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem('pai_progress', JSON.stringify(userProgress));
+      updateProgressUI();
+    }
+
+    /* ==========================================================================
+       3. AUTH & LOGIN HANDLER
+       ========================================================================== */
+    function handleLogin(e) {
+      e.preventDefault();
+      playSound('click');
+
+      const nama = document.getElementById('login-nama').value.trim();
+      const sekolah = document.getElementById('login-sekolah').value.trim();
+      const pin = document.getElementById('login-pin').value.trim();
+
+      if (pin !== SECRET_PIN) {
+        playSound('wrong');
+        showToast('PIN Akses Salah! Gunakan 123456');
+        return;
+      }
+
+      currentUser = { nama, sekolah };
+      localStorage.setItem('pai_user', JSON.stringify(currentUser));
+
+      playSound('correct');
+      showToast('Login Berhasil!');
+
+      document.getElementById('login-overlay').style.fadeOut = "0.3s";
+      setTimeout(() => {
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('app-container').classList.add('visible');
+        updateUserDisplay();
+        updateProgressUI();
+      }, 300);
+    }
+
+    function updateUserDisplay() {
+      document.getElementById('user-display-nama').textContent = currentUser.nama;
+      document.getElementById('user-display-sekolah').textContent = currentUser.sekolah;
+      document.getElementById('avatar-initial').textContent = currentUser.nama.charAt(0).toUpperCase();
+    }
+
+    /* ==========================================================================
+       4. UI NAVIGATION & THEME
+       ========================================================================== */
+    function switchSection(secId, navElem) {
+      playSound('click');
+      
+      // Update sidebar links
+      document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+      if (navElem) navElem.classList.add('active');
+
+      // Update section visibility
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById('sec-' + secId);
+      if (targetSec) targetSec.classList.add('active');
+
+      // Update Breadcrumbs
+      const titles = {
+        'beranda': 'Beranda',
+        'petunjuk': 'Petunjuk Penggunaan',
+        'materi': 'Materi Interaktif',
+        'game': 'Game Edukasi',
+        'latihan': 'Latihan Soal',
+        'evaluasi': 'Evaluasi Pembelajaran',
+        'ringkasan': 'Ringkasan Materi',
+        'referensi': 'Referensi',
+        'profil': 'Profil Penyusun'
+      };
+      document.getElementById('current-page-title').textContent = titles[secId] || 'Halaman';
+
+      // Auto mobile sidebar close
+      if (window.innerWidth <= 992) {
+        document.getElementById('sidebar').classList.remove('open');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar() {
+      playSound('click');
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function toggleTheme() {
+      playSound('click');
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const icon = document.getElementById('theme-icon');
+
+      if (currentTheme === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('pai_theme', 'dark');
+        icon.className = 'fa-solid fa-moon';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('pai_theme', 'light');
+        icon.className = 'fa-solid fa-sun';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<i class="fa-solid fa-circle-info" style="color:var(--accent);"></i> ${msg}`;
+      document.getElementById('toast-container').appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function showModal(title, body) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      document.getElementById('custom-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      playSound('click');
+      document.getElementById('custom-modal').classList.remove('active');
+    }
+
+    function setupScrollToTop() {
+      const btn = document.getElementById('scroll-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) btn.style.display = 'flex';
+        else btn.style.display = 'none';
+      });
+    }
+
+    function scrollToTop() {
+      playSound('click');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgressUI() {
+      let totalItems = 8; // 5 materi tabs + game + latihan + evaluasi
+      let completed = userProgress.materiRead.filter(Boolean).length;
+      if (userProgress.gameCompleted) completed++;
+      if (userProgress.latihanCompleted) completed++;
+      if (userProgress.evaluasiCompleted) completed++;
+
+      let percent = Math.round((completed / totalItems) * 100);
+      document.getElementById('main-progress-bar').style.width = percent + '%';
+      document.getElementById('progress-text').textContent = percent + '%';
+
+      if (userProgress.evaluasiCompleted) {
+        document.getElementById('last-score-text').textContent = userProgress.lastScore + ' / 100';
+      }
+
+      if (userProgress.gameCompleted) {
+        document.getElementById('game-status-text').textContent = 'Selesai (100%)';
+        document.getElementById('game-status-text').style.color = 'var(--success)';
+      }
+    }
+
+    /* ==========================================================================
+       5. MATERI TAB SWITCHING
+       ========================================================================== */
+    function switchMateriTab(idx, btn) {
+      playSound('click');
+      document.querySelectorAll('.btn-materi-tab').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('btn-secondary');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('btn-secondary');
+
+      document.querySelectorAll('.materi-tab-content').forEach(c => c.style.display = 'none');
+      document.getElementById('materi-tab-' + idx).style.display = 'block';
+
+      userProgress.materiRead[idx] = true;
+      saveProgress();
+    }
+
+    /* ==========================================================================
+       6. DRAG AND DROP GAME LOGIC
+       ========================================================================== */
+    let draggedElementId = null;
+
+    function handleDragStart(e) {
+      draggedElementId = e.target.id;
+      e.dataTransfer.setData('text/plain', e.target.getAttribute('data-type'));
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('hovered');
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('hovered');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      const dropZone = e.currentTarget;
+      dropZone.classList.remove('hovered');
+
+      const itemType = e.dataTransfer.getData('text/plain');
+      const targetType = dropZone.getAttribute('data-target');
+
+      if (dropZone.classList.contains('correct')) return;
+
+      if (itemType === targetType) {
+        playSound('correct');
+        dropZone.classList.add('correct');
+        const draggedElem = document.getElementById(draggedElementId);
+        if (draggedElem) {
+          dropZone.appendChild(draggedElem);
+          draggedElem.style.margin = "0";
+          draggedElem.style.border = "none";
+          draggedElem.setAttribute('draggable', 'false');
+        }
+        checkGameCompletion();
+      } else {
+        playSound('wrong');
+        dropZone.classList.add('wrong');
+        setTimeout(() => dropZone.classList.remove('wrong'), 800);
+        showToast('Jawaban belum tepat, coba lagi!');
+      }
+    }
+
+    function checkGameCompletion() {
+      const totalDropZones = document.querySelectorAll('.drop-zone').length;
+      const correctDropZones = document.querySelectorAll('.drop-zone.correct').length;
+
+      if (correctDropZones === totalDropZones) {
+        userProgress.gameCompleted = true;
+        saveProgress();
+        triggerConfetti();
+        showModal('Selamat!', 'Kamu berhasil menyelesaikan Game Match & Drop Penyakit Hati dengan sempurna!');
+      }
+    }
+
+    function resetGame() {
+      playSound('click');
+      const dragContainer = document.getElementById('drag-source-container');
+      const draggables = document.querySelectorAll('.draggable');
+
+      draggables.forEach(elem => {
+        elem.setAttribute('draggable', 'true');
+        elem.style.border = "1px dashed var(--accent)";
+        dragContainer.appendChild(elem);
+      });
+
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.classList.remove('correct', 'wrong');
+      });
+
+      userProgress.gameCompleted = false;
+      saveProgress();
+      showToast('Game direset!');
+    }
+
+    /* ==========================================================================
+       7. LATIHAN SOAL (10 QUESTIONS WITH INSTANT FEEDBACK)
+       ========================================================================== */
+    const latihanData = [
+      {
+        q: "Perilaku membelanjakan harta secara berlebihan melampaui batas kebutuhan syariat disebut...",
+        options: ["Riya'", "Israf / Berfoya-foya", "Hasad", "Takabur"],
+        ans: 1,
+        exp: "Israf atau berfoya-foya adalah sikap berlebih-lebihan dalam mengonsumsi atau belanja harta."
+      },
+      {
+        q: "Sikap melakukan amal ibadah dengan niat ingin dilihat dan dipuji orang lain disebut...",
+        options: ["Riya'", "Sum'ah", "Takabur", "Hasad"],
+        ans: 0,
+        exp: "Riya' berasal dari kata melihat (Ar-Riya'), yaitu beramal agar dilihat manusia."
+      },
+      {
+        q: "Menceritakan amalan kebaikan kepada orang lain agar namanya terdengar dan terkenal merupakan pengertian...",
+        options: ["Hasad", "Takabur", "Sum'ah", "Nifak"],
+        ans: 2,
+        exp: "Sum'ah berasal dari kata mendengarkan (Samma'a), yaitu memperdengarkan amal agar dipuji."
+      },
+      {
+        q: "Rasulullah SAW mendefinisikan sombong (takabur) sebagai...",
+        options: ["Membeli pakaian mahal", "Menolak kebenaran dan meremehkan manusia", "Suka makan berlebihan", "Menyimpan harta simpanan"],
+        ans: 1,
+        exp: "Berdasarkan HR. Muslim: Al-Kibru batarul haqqi wa ghamtun naas (Menolak kebenaran & meremehkan orang)."
+      },
+      {
+        q: "Bahaya utama sifat Hasad (dengki) menurut hadits Rasulullah SAW adalah...",
+        options: ["Memakan kebaikan seperti api memakan kayu bakar", "Menghilangkan kekayaan material", "Membuat wajah tampak kusam", "Menyebabkan kemiskinan harta"],
+        ans: 0,
+        exp: "Hasad memakan pahala kebaikan sebagaimana api melahap kayu bakar hingga habis."
+      },
+      {
+        q: "Hukum asal sifat Riya' dalam amal ibadah termasuk kategori syirik...",
+        options: ["Syirik Akbar (Besar)", "Syirik Asghar (Kecil)", "Syirik Jali", "Tidak termasuk syirik"],
+        ans: 1,
+        exp: "Riya' tergolong Syirik Asghar (Syirik Kecil) karena menyertukan niat Allah dengan makhluk."
+      },
+      {
+        q: "Di bawah ini yang merupakan contoh konkret perilaku Israf adalah...",
+        options: ["Membeli makanan secukupnya", "Membeli pakaian mahal hanya untuk dipajang tanpa dipakai", "Bersedekah secara sembunyi", "Menabung untuk masa depan"],
+        ans: 1,
+        exp: "Membeli barang berlebihan tanpa pemanfaatan yang jelas merupakan bentuk nyata Israf."
+      },
+      {
+        q: "Cara terbaik untuk menghindari sifat Riya' dan Sum'ah dalam beribadah adalah...",
+        options: ["Menjelaskan amalan di media sosial", "Menjaga keikhlasan niat hanya karena Allah SWT", "Berhenti beribadah sama sekali", "Beribadah jika ada orang saja"],
+        ans: 1,
+        exp: "Ikhlas lillahi ta'ala adalah kunci utama pembersih riya' dan sum'ah."
+      },
+      {
+        q: "Seseorang merasa tidak senang ketika temannya mendapatkan juara kelas. Ini menunjukkan penyakit hati...",
+        options: ["Hasad", "Israf", "Takabur", "Sum'ah"],
+        ans: 0,
+        exp: "Hasad adalah iri dengki atas kebahagiaan/nikmat yang didapat orang lain."
+      },
+      {
+        q: "Nilai positif dari menghindari penyakit takabur dalam kehidupan bermasyarakat adalah...",
+        options: ["Menjadi rendah hati (Tawadhu') dan dihargai sesama", "Menjadi lebih kaya dari tetangga", "Bisa menguasai kelompok", "Dipuji oleh seluruh masyarakat"],
+        ans: 0,
+        exp: "Menghindari takabur melahirkan sifat Tawadhu' (rendah hati) yang menciptakan keharmonisan."
+      }
+    ];
+
+    let currentLatihanIdx = 0;
+
+    function initLatihan() {
+      currentLatihanIdx = 0;
+      renderLatihanQuestion();
+    }
+
+    function renderLatihanQuestion() {
+      const container = document.getElementById('latihan-quiz-body');
+      const item = latihanData[currentLatihanIdx];
+
+      container.innerHTML = `
+        <div style="margin-bottom:15px; font-size:0.85rem; color:var(--accent);">Soal ${currentLatihanIdx + 1} dari ${latihanData.length}</div>
+        <h3 style="margin-bottom:20px; font-weight:500;">${item.q}</h3>
+        <div class="options-list">
+          ${item.options.map((opt, i) => `
+            <button class="option-btn" onclick="checkLatihanAnswer(${i}, this)">
+              <span style="width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.1); display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem;">${String.fromCharCode(65+i)}</span>
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="latihan-exp" class="glass" style="display:none; margin-top:20px; padding:15px; border-left:4px solid var(--accent); font-size:0.9rem; color:var(--text-muted);">
+        </div>
+        <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+          <button id="btn-next-latihan" class="btn" style="display:none; max-width:180px;" onclick="nextLatihanQuestion()">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      `;
+    }
+
+    function checkLatihanAnswer(selectedIdx, btnElem) {
+      const item = latihanData[currentLatihanIdx];
+      const allBtns = document.querySelectorAll('#latihan-quiz-body .option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const expBox = document.getElementById('latihan-exp');
+      expBox.style.display = 'block';
+
+      if (selectedIdx === item.ans) {
+        playSound('correct');
+        btnElem.classList.add('correct');
+        expBox.innerHTML = `<b style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> Benar!</b> ${item.exp}`;
+      } else {
+        playSound('wrong');
+        btnElem.classList.add('wrong');
+        allBtns[item.ans].classList.add('correct');
+        expBox.innerHTML = `<b style="color:var(--danger);"><i class="fa-solid fa-circle-xmark"></i> Kurang Tepat!</b> ${item.exp}`;
+      }
+
+      document.getElementById('btn-next-latihan').style.display = 'inline-flex';
+    }
+
+    function nextLatihanQuestion() {
+      playSound('click');
+      currentLatihanIdx++;
+      if (currentLatihanIdx < latihanData.length) {
+        renderLatihanQuestion();
+      } else {
+        userProgress.latihanCompleted = true;
+        saveProgress();
+        showModal('Latihan Selesai!', 'Kamu telah menyelesaikan seluruh 10 soal Latihan Mandiri.');
+        initLatihan();
+      }
+    }
+
+    /* ==========================================================================
+       8. EVALUASI (EXAM WITH TIMER & SCORING)
+       ========================================================================== */
+    const evaluasiData = [
+      {
+        q: "Sikap berlebihan dalam memanfaatkan rezeki Allah SWT melebihi kadar kebutuhan dinamakan...",
+        options: ["Tabdzir / Israf", "Riya'", "Sum'ah", "Hasad"],
+        ans: 0
+      },
+      {
+        q: "Perhatikan ayat berikut: 'Innal mubadzziriina kaanuu ikhwaanas syayathiin'. Ayat ini memperingatkan larangan...",
+        options: ["Sombong", "Berfoya-foya / Boros", "Hasad", "Riya'"],
+        ans: 1
+      },
+      {
+        q: "Seseorang yang beribadah khusyu' hanya sewaktu dilihat oleh calon mertua termasuk sikap...",
+        options: ["Sum'ah", "Takabur", "Riya'", "Hasad"],
+        ans: 2
+      },
+      {
+        q: "Tujuan utama orang yang memiliki penyakit hati Sum'ah adalah...",
+        options: ["Agar amalan kebaikannya didengar & dipuji orang", "Agar harta bendanya bertambah", "Agar musuhnya takut", "Agar mendapat pahala berlipat"],
+        ans: 0
+      },
+      {
+        q: "Ciri utama dari seseorang yang tertimpa penyakit hati Takabur adalah...",
+        options: ["Senang bersedekah terang-terangan", "Menolak kebenaran dan memandang remeh orang lain", "Membeli barang bekas", "Suka menyendiri"],
+        ans: 1
+      },
+      {
+        q: "Iri hati terhadap nikmat orang lain disertai harapan agar nikmat itu tercabut dinamakan...",
+        options: ["Hasad", "Ghibah", "Fitnah", "Namimah"],
+        ans: 0
+      },
+      {
+        q: "Manfaat langsung dari menghindari sifat Hasad dalam kehidupan sehari-hari adalah...",
+        options: ["Hati menjadi tenang dan tidak iri atas pencapaian orang lain", "Mendapatkan harta warisan", "Menjadi populer di sekolah", "Selalu menang kompetisi"],
+        ans: 0
+      },
+      {
+        q: "Mengapa Riya' disebut sebagai Syirik Kecil (Syirik Asghar)?",
+        options: ["Karena menyembah patung", "Karena menyertakan niat selain Allah dalam beribadah", "Karena tidak mau shalat", "Karena keluar dari agama Islam"],
+        ans: 1
+      },
+      {
+        q: "Sikap yang merupakan kebalikan (penawar) dari sifat Takabur adalah...",
+        options: ["Tawadhu' (Rendah Hati)", "Qana'ah", "Sabar", "Amanah"],
+        ans: 0
+      },
+      {
+        q: "Mengabaikan atau menghambur-hamburkan air saat berwudhu termasuk contoh perilaku...",
+        options: ["Hasad", "Israf (Berlebih-lebihan)", "Sum'ah", "Takabur"],
+        ans: 1
+      }
+    ];
+
+    let evalCurrentIdx = 0;
+    let evalUserAnswers = [];
+    let evalTimerInterval = null;
+    let evalTimeRemaining = 600; // 10 mins
+
+    function startEvaluasi() {
+      playSound('click');
+      document.getElementById('evaluasi-start-box').style.display = 'none';
+      document.getElementById('evaluasi-quiz-body').style.display = 'block';
+      document.getElementById('eval-timer-box').style.display = 'inline-flex';
+
+      evalCurrentIdx = 0;
+      evalUserAnswers = new Array(evaluasiData.length).fill(null);
+      evalTimeRemaining = 600;
+
+      startEvalTimer();
+      renderEvalQuestion();
+    }
+
+    function startEvalTimer() {
+      clearInterval(evalTimerInterval);
+      evalTimerInterval = setInterval(() => {
+        evalTimeRemaining--;
+        let m = Math.floor(evalTimeRemaining / 60);
+        let s = evalTimeRemaining % 60;
+        document.getElementById('eval-timer').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+        if (evalTimeRemaining <= 0) {
+          clearInterval(evalTimerInterval);
+          finishEvaluasi();
+        }
+      }, 1000);
+    }
+
+    function renderEvalQuestion() {
+      const container = document.getElementById('evaluasi-quiz-body');
+      const item = evaluasiData[evalCurrentIdx];
+
+      container.innerHTML = `
+        <div style="margin-bottom:15px; font-size:0.85rem; color:var(--accent);">Soal Ujian ${evalCurrentIdx + 1} dari ${evaluasiData.length}</div>
+        <h3 style="margin-bottom:20px; font-weight:500;">${item.q}</h3>
+        <div class="options-list">
+          ${item.options.map((opt, i) => `
+            <button class="option-btn ${evalUserAnswers[evalCurrentIdx] === i ? 'selected' : ''}" onclick="selectEvalOption(${i})">
+              <span style="width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,0.1); display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem;">${String.fromCharCode(65+i)}</span>
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div style="margin-top:30px; display:flex; justify-content:space-between;">
+          <button class="btn btn-secondary" style="max-width:140px;" ${evalCurrentIdx === 0 ? 'disabled style="opacity:0.5;"' : ''} onclick="prevEvalQuestion()"><i class="fa-solid fa-arrow-left"></i> Prev</button>
+          ${evalCurrentIdx === evaluasiData.length - 1 ? 
+            `<button class="btn" style="max-width:160px; background:var(--success);" onclick="finishEvaluasi()"><i class="fa-solid fa-check"></i> Selesai</button>` :
+            `<button class="btn" style="max-width:140px;" onclick="nextEvalQuestion()">Next <i class="fa-solid fa-arrow-right"></i></button>`
+          }
+        </div>
+      `;
+    }
+
+    function selectEvalOption(idx) {
+      playSound('click');
+      evalUserAnswers[evalCurrentIdx] = idx;
+      renderEvalQuestion();
+    }
+
+    function nextEvalQuestion() {
+      playSound('click');
+      if (evalCurrentIdx < evaluasiData.length - 1) {
+        evalCurrentIdx++;
+        renderEvalQuestion();
+      }
+    }
+
+    function prevEvalQuestion() {
+      playSound('click');
+      if (evalCurrentIdx > 0) {
+        evalCurrentIdx--;
+        renderEvalQuestion();
+      }
+    }
+
+    function finishEvaluasi() {
+      clearInterval(evalTimerInterval);
+      playSound('click');
+
+      let correctCount = 0;
+      evalUserAnswers.forEach((ans, idx) => {
+        if (ans === evaluasiData[idx].ans) correctCount++;
+      });
+
+      let finalScore = (correctCount / evaluasiData.length) * 100;
+
+      document.getElementById('evaluasi-quiz-body').style.display = 'none';
+      document.getElementById('eval-timer-box').style.display = 'none';
+      document.getElementById('evaluasi-result-box').style.display = 'block';
+
+      document.getElementById('eval-final-score').textContent = finalScore;
+
+      let feedback = "";
+      if (finalScore >= 80) {
+        feedback = "Sangat Baik! Kamu telah menguasai materi Penyakit Hati dengan sangat sempurna.";
+        triggerConfetti();
+        playSound('correct');
+      } else if (finalScore >= 60) {
+        feedback = "Cukup Baik! Pelajari kembali materi yang belum dikuasai untuk hasil maksimal.";
+      } else {
+        feedback = "Perlu Peningkatan. Silakan baca ulang Materi Interaktif dan ulangi ujian evaluasi.";
+      }
+      document.getElementById('eval-final-feedback').textContent = feedback;
+
+      userProgress.evaluasiCompleted = true;
+      userProgress.lastScore = finalScore;
+      saveProgress();
+    }
+
+    function resetEvaluasi() {
+      playSound('click');
+      document.getElementById('evaluasi-result-box').style.display = 'none';
+      document.getElementById('evaluasi-start-box').style.display = 'block';
+    }
+
+    /* ==========================================================================
+       9. LIGHTWEIGHT CANVAS CONFETTI EFFECT
+       ========================================================================== */
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#38bdf8', '#10b981', '#f59e0b', '#ef4444', '#a855f7'];
+
+      for (let i = 0; i < 100; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 3 + 2,
+          vx: Math.random() * 2 - 1
+        });
+      }
+
+      let animationFrame;
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+
+        if (particles.some(p => p.y < canvas.height)) {
+          animationFrame = requestAnimationFrame(render);
+        } else {
+          cancelAnimationFrame(animationFrame);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      render();
+    }
+  </script>
+</body>
+</html>
